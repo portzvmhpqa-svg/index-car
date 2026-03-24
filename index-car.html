@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE-BATT ART | 电池重生艺术档案</title>
+    <!-- 引入 Tailwind CSS 用于样式控制 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #E2E8F0;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        [vx-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 min-h-screen">
+
+    <div id="app">
+        <!-- 导航栏 -->
+        <nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showTab('home')">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-200">
+                    <i data-lucide="zap" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-800">RE-BATT <span class="text-blue-600">ART</span></span>
+            </div>
+            <button class="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-500">
+                <i data-lucide="user" class="w-5 h-5"></i>
+            </button>
+        </nav>
+
+        <main class="max-w-6xl mx-auto w-full p-6 md:p-12">
+            <!-- 首页内容 -->
+            <div id="home-content" class="tab-content space-y-16 py-10 animate-slide-up">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold mb-6">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 数字化资产官方认证
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-bold text-slate-900 leading-[1.1] mb-6 tracking-tight">
+                        赋予退役动力电池<br/><span class="text-blue-600">永恒的艺术生命</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 leading-relaxed mb-10">
+                        将您爱车的核心电池数据转化为独一无二的物理艺术品。每一次加速、每一段旅程，都将化为永久的纪念。
+                    </p>
+                    <button onclick="showTab('search')" class="px-8 py-4 bg-blue-600 text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-200 transition-all group">
+                        即刻溯源您的勋章 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <!-- 特性展示 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <div class="p-8 bg-white border border-slate-100 rounded-2xl group hover:shadow-xl transition-all">
+                        <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                            <i data-lucide="heart"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">情感链接</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">基于真实行车数据生成的视觉艺术。</p>
+                    </div>
+                    <div class="p-8 bg-white border border-slate-100 rounded-2xl group hover:shadow-xl transition-all">
+                        <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                            <i data-lucide="fingerprint"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">唯一标识</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">区块链技术确权，赋予每件作品专属编号。</p>
+                    </div>
+                    <div class="p-8 bg-white border border-slate-100 rounded-2xl group hover:shadow-xl transition-all">
+                        <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                            <i data-lucide="leaf"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">可持续发展</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">促进电池梯次利用，为地球贡献绿色能量。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索页 -->
+            <div id="search-content" class="tab-content hidden max-w-md mx-auto py-20 animate-slide-up">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">验证您的身份密钥</h3>
+                    <p class="text-slate-500">请输入您艺术勋章背面的 3 位数字编码</p>
+                </div>
+                <div class="space-y-6">
+                    <input id="searchInput" type="text" maxlength="3" placeholder="001" 
+                           class="w-full bg-white border-2 border-slate-100 focus:border-blue-600 rounded-2xl px-6 py-5 text-center text-4xl font-bold tracking-[0.5em] outline-none transition-all placeholder:text-slate-200">
+                    <button onclick="handleSearch()" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 flex justify-center items-center">
+                        开始连接 (Connect)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 档案详情页 -->
+            <div id="trace-content" class="tab-content hidden space-y-8 animate-slide-up pb-20">
+                <!-- 详情内容将由 JS 动态注入 -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 数据模拟
+        const database = {
+            '001': {
+                id: '001',
+                model: 'Tesla Model X',
+                serial: 'RB-2015-X01',
+                meta: { days: '3,826', km: '158,420', co2: '28.6', trees: '1,560' },
+                milestones: [
+                    { date: '2015.10.01', title: '开启旅程', desc: '你将特斯拉 Model X 开回了家，这一天你拥有了新伙伴。' },
+                    { date: '2020.01.01', title: '新的十年', desc: '新的十年开启，特斯拉陪伴你继续前行。' },
+                    { date: '2026.03.23', title: '生命重生', desc: '特斯拉正式回收，电池被制作成新的摆件，让它再陪伴你新的十年。' }
+                ]
+            }
+        };
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId + '-content').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function handleSearch() {
+            const val = document.getElementById('searchInput').value;
+            const data = database[val];
+            if (data) {
+                renderDetails(data);
+                showTab('trace');
+            } else {
+                alert('未找到该编号的档案');
+            }
+        }
+
+        function renderDetails(data) {
+            const container = document.getElementById('trace-content');
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 bg-white border border-slate-100 p-8 rounded-3xl shadow-sm">
+                   <div>
+                      <div class="flex items-center gap-3 text-blue-600 font-bold text-sm mb-4">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i> 数字化身证书 / ID: ${data.id}
+                      </div>
+                      <h2 class="text-4xl font-bold text-slate-900 mb-2 tracking-tight">${data.model}</h2>
+                      <p class="text-slate-500 font-medium tracking-wide italic">${data.serial}</p>
+                   </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-100 p-6 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase mb-3">陪伴时长</p>
+                        <p class="text-3xl font-bold text-slate-900">${data.meta.days} <span class="text-sm font-normal text-slate-400">天</span></p>
+                    </div>
+                    <div class="bg-white border border-slate-100 p-6 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase mb-3">累计里程</p>
+                        <p class="text-3xl font-bold text-slate-900">${data.meta.km} <span class="text-sm font-normal text-slate-400">KM</span></p>
+                    </div>
+                    <div class="bg-white border border-slate-100 p-6 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase mb-3">减排贡献</p>
+                        <p class="text-3xl font-bold text-slate-900">${data.meta.co2} <span class="text-sm font-normal text-slate-400">t</span></p>
+                    </div>
+                    <div class="bg-white border border-slate-100 p-6 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase mb-3">等效植树</p>
+                        <p class="text-3xl font-bold text-slate-900">${data.meta.trees} <span class="text-sm font-normal text-slate-400">棵</span></p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <h3 class="text-2xl font-bold flex items-center gap-3 text-slate-800">记忆历程回顾</h3>
+                        <div class="relative pl-10 timeline-line">
+                            ${data.milestones.map(m => `
+                                <div class="relative mb-10 last:mb-0">
+                                    <div class="absolute -left-[30px] top-1 w-4 h-4 bg-white border-2 border-blue-600 rounded-full z-10"></div>
+                                    <span class="text-sm font-bold text-blue-600 mb-1">${m.date}</span>
+                                    <div class="bg-white p-5 border border-slate-100 rounded-2xl mt-2">
+                                        <h4 class="font-bold text-slate-900 mb-2">${m.title}</h4>
+                                        <p class="text-slate-600 text-sm leading-relaxed">${m.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-blue-600 rounded-3xl p-8 text-white text-center space-y-6">
+                            <div class="bg-white p-3 rounded-2xl mx-auto w-fit">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${data.id}" class="w-32 h-32">
+                            </div>
+                            <p class="font-bold text-lg">作品真伪验证</p>
+                            <button class="w-full py-3 bg-white/20 rounded-xl text-sm font-bold">查看链上记录</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // 页面加载逻辑：支持 URL 参数 ?id=001
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (id && database[id]) {
+                renderDetails(database[id]);
+                showTab('trace');
+            } else {
+                lucide.createIcons();
+            }
+        };
+    </script>
+</body>
+</html>
